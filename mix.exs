@@ -14,7 +14,8 @@ defmodule AtomvmZtl.MixProject do
       deps: deps(),
       aliases: aliases(),
       dialyzer: dialyzer(),
-      test_coverage: [summary: [threshold: 85]],
+      # The ztl module is NIF stubs, unreachable on the host by design
+      test_coverage: [summary: [threshold: 85], ignore_modules: [:ztl]],
 
       # Hex
       description:
