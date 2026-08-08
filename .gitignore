@@ -1,0 +1,7 @@
+_build/
+deps/
+priv/plts/
+doc/
+*.beam
+erl_crash.dump
+cover/

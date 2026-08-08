@@ -1,0 +1,9 @@
+version: "0.1.0"
+description: "AtomVM NIFs for LOLIPOP Zero Trust Link (ztl) on ESP32"
+license: "Apache-2.0"
+url: "https://github.com/kentaro/atomvm_ztl"
+dependencies:
+  idf:
+    version: ">=5.0"
+  gmo-pepabo/lolipop-ztl:
+    version: "^0.1.0"

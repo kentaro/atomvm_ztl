@@ -1,0 +1,9 @@
+menu "ATOMVM_ZTL Configuration"
+
+    config AVM_ZTL_ENABLE
+        bool "Enable AtomVM ZTL driver"
+        default y
+        help
+            Enable the LOLIPOP Zero Trust Link NIFs (ztl:* functions).
+
+endmenu
