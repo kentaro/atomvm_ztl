@@ -87,6 +87,21 @@ loading).
 4. `idf.py set-target esp32 && idf.py build` (only the original ESP32 target
    has been exercised so far; s2/s3/c3 should work but are unverified)
 
+### Hardware requirement: PSRAM
+
+**Use a board with PSRAM** (ESP32-WROVER, ESP32-S3 with PSRAM, M5Stack
+Core series, ...) and enable `CONFIG_SPIRAM` in your build. The underlying
+`lolipop-ztl`/`microlink` stack receives and parses the control-plane
+netmap through large contiguous buffers (64KB–512KB each, see
+`ML_H2_BUFFER_SIZE_KB` / `ML_JSON_BUFFER_SIZE_KB`) that are allocated
+from PSRAM.
+
+On a PSRAM-less board (e.g. a plain ESP32-D0WDQ6 DevKit) everything up to
+and including node registration works — device authorization, TLS + Noise
+handshakes, register — but the netmap subscription fails to allocate even
+at the minimum buffer sizes, so the node endlessly cycles
+register → drop → reconnect and flaps online/offline in the dashboard.
+
 ## Usage
 
 Wi-Fi (STA) must be up first — use AtomVM's `network` module. First boot,
